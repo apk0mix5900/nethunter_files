@@ -165,8 +165,10 @@ else
 try:
     from .nexmon_nh import apply_patches as _nh_apply
     _nh_apply()
-except Exception:
+except ImportError:
     pass
+except Exception as e:
+    log_debug(f'nexmon_nh patch failed: {e}')
 PYEOF
     echo "[+] hook appended to: $AIRMON_FILE"
 fi
